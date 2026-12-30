@@ -131,7 +131,7 @@ $('azzera').onclick=()=>{delete s.v[s.sport];disegna()};
 document.onclick=e=>{const d=e.target.dataset;if(d.scena){s.scena=d.scena;s.lancio=Date.now();disegna()}
  if(d.sport){s.sport=+d.sport;s.lancio=Date.now();s.scena='anim';disegna()}
  if(d.id){(s.v[s.sport]??={})[d.id]=+d.p;disegna()}};
-const DB='https://skyolimpiadi-default-rtdb.europe-west1.firebasedatabase.app/torneoIsola.json';
+const DB='https://sport-resort-24fc5-default-rtdb.europe-west1.firebasedatabase.app/torneoIsola.json';
 let timer;
 function invia(){clearTimeout(timer);timer=setTimeout(async()=>{let ok=false;
  try{ok=(await fetch(DB,{method:'PUT',body:JSON.stringify({j:JSON.stringify(s)})})).ok}catch(e){}

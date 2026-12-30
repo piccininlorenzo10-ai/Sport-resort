@@ -214,7 +214,7 @@ function vincitori(){
  $('cl').innerHTML=`<h1>${SPORT[s.sport][0]}</h1>`+ord.map((g,r)=>`<div class="riga" style="animation-delay:${r*.15}s;--h:${Math.min(96,980/s.n)}px"><b>#${r+1}</b>${foto(g)}<span><small>${tb.pos?(r?'Posizione '+(r+1):'Campione dell’isola'):vinte[g]+(vinte[g]==1?' vittoria':' vittorie')}</small>${esc(nome(g))}</span></div>`).join('');
 }
 let ultimo=null;
-new EventSource('https://skyolimpiadi-default-rtdb.europe-west1.firebasedatabase.app/torneoIsola.json').addEventListener('put',e=>{
+new EventSource('https://sport-resort-24fc5-default-rtdb.europe-west1.firebasedatabase.app/torneoIsola.json').addEventListener('put',e=>{
  const d=JSON.parse(e.data).data;if(!d||!d.j)return;s=JSON.parse(d.j);disegna();if(s.sfondo||SFONDI[s.sport])document.body.style.setProperty('--mio',`url(${s.sfondo||SFONDI[s.sport]})`);else document.body.style.removeProperty('--mio');
  const c=s.scena||'vuoto';document.body.dataset.scena=c;
  if(s.lancio!==ultimo){if(c=='classifica')vincitori();if(c=='anim')anima(s.sport);if(c=='mappa')mappa();ultimo=s.lancio}
